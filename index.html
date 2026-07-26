@@ -500,6 +500,7 @@
     .outcomes-list li::before {
       content: '→'; position: absolute; left: 0; color: var(--color-primary); font-size: 0.75rem; top: 2px; font-family: var(--font-mono);
     }
+    .outcomes-list li strong { color: var(--color-text); font-weight: 600; }
     .role-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .role-tag {
       font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.02em;
@@ -1019,13 +1020,13 @@
               <p class="timeline-summary">Lead platform strategy for a large-scale, multi-tenant onboarding system serving over 180 enterprise accounts.</p>
               <div class="outcomes-label">Key Outcomes</div>
               <ul class="outcomes-list" role="list">
-                <li>Delivered a generative AI authoring tool from concept to production, enabling non-engineers to manage complex configuration changes and reducing engineering tickets by 80%</li>
-                <li>Defined multi-tenant API contracts and schema governance, reducing processing latency from 72 hours to under one hour and decreasing error rates by 90% across the network</li>
-                <li>Architected a unified, reusable schema layer, enabling a "publish once, reuse everywhere" model and eliminating redundant engineering builds across 68 distributed teams</li>
-                <li>Built a decoupled, event-driven orchestration layer within the Catalog, dynamically routing onboarding requests to validation and approval paths based on client type and product mix</li>
-                <li>Led adoption strategy for over 1,500 platform users through structured experimentation, telemetry analysis, and iterative rollout planning</li>
-                <li>Directed a team of 18 engineers and 4 consultants through three major release cycles, scaling the platform from 45 clients and 15 products to over 180 clients and 45 sub-products across 15 back-office integrations (Wires, ACH, RTP, Check Deposits)</li>
-                <li>Presented roadmap and risk updates directly to senior leadership each quarter — a key factor in securing engineering headcount across three consecutive release cycles</li>
+                <li><strong>Scaled the platform from 45 clients (15 products) to 180+ clients (45 sub-products)</strong> across 15 back-office integrations (Wires, ACH, RTP, Check Deposits) by directing a team of 18 engineers and 4 consultants through three major release cycles</li>
+                <li><strong>Cut engineering tickets 80%</strong> by delivering a generative AI authoring tool from concept to production, enabling non-engineers to manage complex configuration changes directly</li>
+                <li><strong>Reduced processing latency from 72 hours to under one hour and cut error rates 90%</strong> across the network by defining multi-tenant API contracts and schema governance</li>
+                <li><strong>Eliminated redundant engineering builds across 68 distributed teams</strong> by architecting a unified, reusable schema layer enabling a "publish once, reuse everywhere" model</li>
+                <li><strong>Enabled dynamic, client-aware request routing</strong> by building a decoupled, event-driven orchestration layer within the Catalog that directs onboarding requests to the correct validation and approval paths based on client type and product mix</li>
+                <li><strong>Drove adoption across 1,500+ platform users</strong> through structured experimentation, telemetry analysis, and iterative rollout planning</li>
+                <li><strong>Secured engineering headcount across three consecutive release cycles</strong> by presenting roadmap and risk updates directly to senior leadership each quarter</li>
               </ul>
               <div class="role-tags">
                 <span class="role-tag">Platform</span>
@@ -1048,10 +1049,10 @@
               <p class="timeline-summary">Built a governed, cloud-native data platform to replace a fragmented manual reporting infrastructure.</p>
               <div class="outcomes-label">Key Outcomes</div>
               <ul class="outcomes-list" role="list">
-                <li>Designed an end-to-end data pipeline from source systems to Redshift and the analytics layer, establishing a single source of truth for the sales organization</li>
-                <li>Ran discovery sessions with 10+ sales leaders and data science stakeholders to define requirements, translating findings into a spec covering ingestion, modeling, and access control</li>
-                <li>Designed multi-tenant RBAC/IAM and row-level security frameworks; the governance model was later adopted by two additional platform teams as a company-wide standard</li>
-                <li>Prioritized data reliability engineering over new feature development after usage data revealed that trust, not features, was the primary adoption blocker — driving a 35% lift in daily active usage (DAU) the following quarter</li>
+                <li><strong>Established a single source of truth for the sales organization</strong> by designing an end-to-end data pipeline from source systems into Redshift and the analytics layer</li>
+                <li><strong>Translated requirements from 10+ sales leaders and data science stakeholders</strong> into a spec covering data ingestion, modeling, and access control through structured discovery sessions</li>
+                <li><strong>Standardized governance across two additional platform teams</strong> by designing a multi-tenant RBAC/IAM and row-level security framework later adopted company-wide</li>
+                <li><strong>Drove a 35% lift in daily active usage (DAU)</strong> by prioritizing data reliability engineering over new feature development after usage data revealed trust — not features — as the primary adoption blocker</li>
               </ul>
               <div class="role-tags">
                 <span class="role-tag">Data Platform</span>
@@ -1073,9 +1074,9 @@
               <p class="timeline-summary">Owned the checkout experience for KFC, Pizza Hut, and Taco Bell's digital ordering platform, supporting over 50 million transactions annually.</p>
               <div class="outcomes-label">Key Outcomes</div>
               <ul class="outcomes-list" role="list">
-                <li>Instrumented semantic telemetry and funnel analytics by device, browser, and payment type to isolate root causes of checkout abandonment</li>
-                <li>Instrumented the entire checkout funnel and conducted systematic A/B tests on error handling and retry logic, directly informing the engineering release roadmap</li>
-                <li>Collaborated with engineering to build a real-time diagnostics dashboard, reducing incident diagnosis time from several days to same-day resolution</li>
+                <li><strong>Cut Mean Time to Detection (MTTD) for payment gateway anomalies 85%</strong> by collaborating with engineering to build a real-time analytics diagnostics dashboard</li>
+                <li><strong>Directly informed the engineering release roadmap</strong> by instrumenting the entire checkout funnel and running systematic A/B tests on error handling and retry logic</li>
+                <li><strong>Isolated root causes of checkout abandonment</strong> by instrumenting semantic telemetry and funnel analytics by device, browser, and payment type</li>
               </ul>
               <div class="role-tags">
                 <span class="role-tag">Digital</span>
@@ -1088,7 +1089,7 @@
           <article class="timeline-item fade-in" role="listitem" aria-labelledby="role-reguss">
             <div class="timeline-meta">
               <div class="timeline-dates">Jun 2020 — Oct 2021</div>
-              <div class="timeline-company">Reguss Consulting (India)</div>
+              <div class="timeline-company">Reliance Jio (India)</div>
               <div class="timeline-location">India</div>
             </div>
             <div class="timeline-content">
@@ -1096,8 +1097,10 @@
               <p class="timeline-summary">Built predictive models and automated reporting pipelines for marketing and sales teams, replacing manual Excel-based tracking.</p>
               <div class="outcomes-label">Key Outcomes</div>
               <ul class="outcomes-list" role="list">
-                <li>Built predictive lead-scoring models and automated ETL reporting pipelines (SQL, PySpark, Airflow), reducing manual reporting time by 30% and transitioning sales leaders from manual Excel tracking</li>
-                <li>Developed KPI hierarchies and scorecards for marketing and sales stakeholders, moving teams from ad-hoc reporting to a standardized, automated analytics workflow</li>
+                <li><strong>Cut manual reporting time 30%</strong> by building predictive lead-scoring models and automated ETL pipelines (SQL, PySpark, Airflow), transitioning sales leaders off manual Excel tracking</li>
+                <li><strong>Moved teams from ad-hoc to standardized, automated reporting</strong> by developing KPI hierarchies and scorecards for marketing and sales stakeholders</li>
+                <li><strong>Identified higher-potential markets</strong> by analyzing early registration and free-trial conversion data, giving regional managers a clearer basis for sales prioritization</li>
+                <li><strong>Improved local launch decisions</strong> by translating usage and adoption data into recommendations alongside sales, network operations, and product teams</li>
               </ul>
               <div class="role-tags">
                 <span class="role-tag">Automation</span>
@@ -1117,8 +1120,8 @@
               <p class="timeline-summary">Supported TAM/SAM sizing and territory planning for the regional sales team.</p>
               <div class="outcomes-label">Key Outcomes</div>
               <ul class="outcomes-list" role="list">
-                <li>Supported TAM/SAM sizing and territory planning; built weekly pipeline and forecast views in Excel and Power BI to improve stage hygiene and CRM data accuracy</li>
-                <li>Produced win/loss analyses, battlecards, and ROI inputs to enhance sales messaging for the regional sales team</li>
+                <li><strong>Improved CRM stage hygiene and forecast accuracy</strong> by supporting TAM/SAM sizing and territory planning, building weekly pipeline and forecast views in Excel and Power BI</li>
+                <li><strong>Strengthened sales messaging</strong> by producing win/loss analyses, battlecards, and ROI inputs for the regional sales team</li>
               </ul>
               <div class="role-tags">
                 <span class="role-tag">Go-to-Market</span>
