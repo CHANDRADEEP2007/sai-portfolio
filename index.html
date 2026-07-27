@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <script>
     (function(){
-      var h = new Date().getHours();
-      document.documentElement.setAttribute('data-theme', (h >= 6 && h < 19) ? 'light' : 'dark');
+      var saved = localStorage.getItem('theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,18 +85,17 @@
       --color-primary-highlight:#d3eef2;
       --color-success:        #1f7a4d;
       --color-error:          #a1256b;
-      --radius-sm: 0.2rem; --radius-md: 0.3rem;
-      --radius-lg: 0.4rem; --radius-xl: 0.5rem;
-      --radius-2xl: 0.65rem; --radius-full: 9999px;
-      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-      --shadow-sm: 0 1px 2px oklch(0.2 0.03 230 / 0.06), 0 1px 1px oklch(0.2 0.03 230 / 0.04);
-      --shadow-md: 0 6px 16px oklch(0.2 0.03 230 / 0.08), 0 2px 5px oklch(0.2 0.03 230 / 0.05);
-      --shadow-lg: 0 16px 36px oklch(0.2 0.03 230 / 0.12), 0 4px 10px oklch(0.2 0.03 230 / 0.06);
+      --radius-sm: 0.25rem; --radius-md: 0.4rem;
+      --radius-lg: 0.75rem; --radius-xl: 1rem;
+      --radius-2xl: 1.25rem; --radius-full: 9999px;
+      --transition-interactive: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 1px 3px oklch(0.2 0.03 230 / 0.06), 0 1px 2px oklch(0.2 0.03 230 / 0.04);
+      --shadow-md: 0 8px 20px oklch(0.2 0.03 230 / 0.08), 0 2px 6px oklch(0.2 0.03 230 / 0.05);
+      --shadow-lg: 0 18px 40px oklch(0.2 0.03 230 / 0.12), 0 4px 12px oklch(0.2 0.03 230 / 0.06);
       --content-narrow: 640px;
       --content-default: 960px;
       --content-wide: 1200px;
       --nav-height: 68px;
-      --grid-size: 32px;
     }
     [data-theme="dark"] {
       --color-bg:              #0a1220;
@@ -109,9 +114,9 @@
       --color-primary-hover:   #8bf0f6;
       --color-primary-active:  #b3f6fa;
       --color-primary-highlight:#123844;
-      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
-      --shadow-md: 0 6px 16px oklch(0 0 0 / 0.4), 0 2px 5px oklch(0 0 0 / 0.25);
-      --shadow-lg: 0 16px 36px oklch(0 0 0 / 0.5), 0 4px 10px oklch(0 0 0 / 0.3);
+      --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.3), 0 1px 2px oklch(0 0 0 / 0.2);
+      --shadow-md: 0 8px 20px oklch(0 0 0 / 0.4), 0 2px 6px oklch(0 0 0 / 0.25);
+      --shadow-lg: 0 18px 40px oklch(0 0 0 / 0.5), 0 4px 12px oklch(0 0 0 / 0.3);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
@@ -135,10 +140,6 @@
       min-height: 100dvh; line-height: 1.65;
       font-family: var(--font-body); font-size: var(--text-base);
       color: var(--color-text); background: var(--color-bg);
-      background-image:
-        linear-gradient(oklch(from var(--color-primary) l c h / 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, oklch(from var(--color-primary) l c h / 0.05) 1px, transparent 1px);
-      background-size: var(--grid-size) var(--grid-size);
       transition: background-color var(--transition-interactive), color var(--transition-interactive);
     }
     img, svg { display: block; max-width: 100%; height: auto; }
@@ -158,7 +159,7 @@
     a, button, [role="button"] {
       transition: color var(--transition-interactive), background var(--transition-interactive),
                   border-color var(--transition-interactive), box-shadow var(--transition-interactive),
-                  opacity var(--transition-interactive);
+                  opacity var(--transition-interactive), transform var(--transition-interactive);
     }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
     .fade-in { opacity: 1; }
@@ -184,7 +185,7 @@
     .site-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: var(--nav-height);
-      background: oklch(from var(--color-bg) l c h / 0.85);
+      background: oklch(from var(--color-bg) l c h / 0.88);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
       border-bottom: 1px solid var(--color-divider);
@@ -277,7 +278,7 @@
       font-weight: 600; font-size: var(--text-sm); text-decoration: none;
       letter-spacing: 0.02em; border: 1px solid var(--color-primary);
     }
-    .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.18); transform: translateY(-1px); }
+    .btn-primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.18); transform: translateY(-2px); }
     .btn-ghost {
       display: inline-flex; align-items: center; gap: var(--space-2);
       padding: var(--space-3) var(--space-6); border-radius: var(--radius-md);
@@ -285,23 +286,16 @@
       color: var(--color-text-muted); font-weight: 500; font-size: var(--text-sm);
       text-decoration: none;
     }
-    .btn-ghost:hover { color: var(--color-primary); border-color: var(--color-primary); background: oklch(from var(--color-primary) l c h / 0.05); }
+    .btn-ghost:hover { color: var(--color-primary); border-color: var(--color-primary); background: oklch(from var(--color-primary) l c h / 0.05); transform: translateY(-2px); }
     .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
     .stat-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg); padding: var(--space-6);
       box-shadow: var(--shadow-sm);
-      position: relative;
       transition: box-shadow var(--transition-interactive), transform var(--transition-interactive), border-color var(--transition-interactive);
     }
-    .stat-card::before, .stat-card::after {
-      content: ''; position: absolute; width: 10px; height: 10px;
-      border-color: var(--color-primary); opacity: 0.55;
-    }
-    .stat-card::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
-    .stat-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
-    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
     .stat-number {
       font-family: var(--font-mono); font-size: var(--text-2xl);
       color: var(--color-primary); line-height: 1; margin-bottom: var(--space-2);
@@ -375,7 +369,7 @@
       box-shadow: var(--shadow-sm);
       transition: box-shadow var(--transition-interactive), transform var(--transition-interactive), border-color var(--transition-interactive);
     }
-    .cap-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
+    .cap-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
     .cap-icon {
       width: 40px; height: 40px; margin-bottom: var(--space-4);
       color: var(--color-primary);
@@ -384,9 +378,19 @@
     .cap-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
     .case-studies-section { background: var(--color-bg); }
     .case-study {
-      display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-12);
-      padding-block: var(--space-10); border-bottom: 1px dashed var(--color-border);
+      display: grid; grid-template-columns: 1fr; gap: var(--space-8);
+      padding-block: var(--space-12); border-bottom: 1px dashed var(--color-border);
       align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .case-study {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: var(--space-10);
+      }
+      .case-study-viz-wrapper {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-6));
+      }
     }
     .case-study:last-child { border-bottom: none; }
     .case-badge {
@@ -434,13 +438,7 @@
     .impact-list li { font-size: var(--text-sm); color: var(--color-text-muted); padding-left: var(--space-5); position: relative; line-height: 1.55; }
     .impact-list li::before { content: '✓'; position: absolute; left: 0; color: var(--color-success); font-size: 0.75rem; font-family: var(--font-mono); }
     .tech-focus { font-size: var(--text-xs); color: var(--color-text-faint); font-family: var(--font-mono); padding: var(--space-3) var(--space-4); background: var(--color-surface-offset); border: 1px solid var(--color-divider); border-radius: var(--radius-sm); margin-top: var(--space-4); }
-    .arch-viz { background: var(--color-surface-2); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm); position: relative; }
-    .arch-viz::before, .arch-viz::after {
-      content: ''; position: absolute; width: 12px; height: 12px;
-      border-color: var(--color-primary); opacity: 0.6;
-    }
-    .arch-viz::before { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
-    .arch-viz::after { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+    .arch-viz { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-sm); }
     .arch-viz-title { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text); margin-bottom: var(--space-6); }
     .arch-layer {
       background: oklch(from var(--color-primary) l c h / 0.07);
@@ -559,7 +557,7 @@
       display: flex; flex-direction: column; gap: var(--space-4);
       transition: box-shadow var(--transition-interactive), transform var(--transition-interactive), border-color var(--transition-interactive);
     }
-    .edu-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
+    .edu-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: oklch(from var(--color-primary) l c h / 0.4); }
     .edu-card-top { display: flex; align-items: center; gap: var(--space-3); }
     .edu-icon-wrap {
       width: 48px; height: 48px; border-radius: var(--radius-sm);
@@ -738,7 +736,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
               View Case Studies
             </a>
-    <a href="./Resume.pdf" class="btn-ghost" download onclick="gtag('event','click',{'event_category':'cta','event_label':'download_resume'})">
+            <a href="./Resume.pdf" class="btn-ghost" download onclick="gtag('event','click',{'event_category':'cta','event_label':'download_resume'})">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
               Download Resume
             </a>
@@ -861,7 +859,7 @@
             </div>
             <div class="tech-focus">Technical Focus: Workflow orchestration · Upfront validation · API-driven straight-through processing</div>
           </div>
-          <div>
+          <div class="case-study-viz-wrapper">
             <div class="arch-viz" aria-label="Digital Banking Onboarding Platform system topology">
               <div class="arch-viz-title">Digital Banking Onboarding Platform — System Topology</div>
               <div class="arch-layer">Client Portal / Product Intake</div>
@@ -920,7 +918,7 @@
             </div>
             <div class="tech-focus">Technical Focus: Consumer funnel instrumentation · A/B experimentation · Payment gateway failure analysis · Omnichannel checkout · Tender type expansion</div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div class="case-study-viz-wrapper">
             <div class="arch-viz">
               <div class="arch-viz-title">Checkout Funnel — System Topology</div>
               <div class="arch-layer">Menu → Add to Cart</div>
@@ -976,7 +974,7 @@
             </div>
             <div class="tech-focus">Technical Focus: CRM ingestion · Governed analytics models · RBAC-secured data access</div>
           </div>
-          <div>
+          <div class="case-study-viz-wrapper">
             <div class="arch-viz">
               <div class="arch-viz-title">Analytics Data Platform — System Topology</div>
               <div class="arch-layer">CRM Source Systems (Salesforce)</div>
@@ -1212,7 +1210,7 @@
         <div class="section-header fade-in">
           <p class="section-label">Independent R&amp;D</p>
           <h2 class="section-heading" id="ai-labs-heading">Independent AI R&amp;D</h2>
-          <p class="section-subtext">Solo benchmarking environments used to stress-test model behavior and agentic system design outside of managed engineering teams — kept separate from enterprise case studies to maintain appropriate scale.</p>
+          <p class="section-subtext">Solo builds used to stress-test model behavior, agentic system design, and AI governance outside of managed engineering teams — kept separate from enterprise case studies to maintain appropriate scale.</p>
         </div>
         <article class="case-study fade-in" aria-labelledby="sandbox-1-title">
           <div>
@@ -1248,7 +1246,7 @@
               <a href="https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets/versions/10" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Dataset source</a>
             </div>
           </div>
-          <div>
+          <div class="case-study-viz-wrapper">
             <div class="arch-viz" aria-label="Feedback-to-Backlog AI Copilot architecture layers">
               <div class="arch-viz-title">Feedback-to-Backlog — Pipeline Architecture</div>
               <div class="arch-layer">Raw Feedback (Tickets, Calls, Reviews)</div>
@@ -1294,7 +1292,7 @@
             </div>
             <div class="tech-focus">Technical Focus: Agentic AI design · LLM tool-calling · Real-time UI classification · Persistent memory architecture · Python + Gemini API, Ollama, xAI</div>
           </div>
-          <div>
+          <div class="case-study-viz-wrapper">
             <div class="arch-viz" aria-label="ApexApply agent architecture layers">
               <div class="arch-viz-title">ApexApply — Agent Architecture</div>
               <div class="arch-layer">Live Web Page / Dynamic UI</div>
@@ -1311,6 +1309,60 @@
               <div class="arch-layer">Multi-Step Action Executor</div>
               <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ log<span class="arch-edge-line"></span></div>
               <div class="arch-layer">Review Dashboard + Logging</div>
+            </div>
+          </div>
+        </article>
+        <article class="case-study fade-in" aria-labelledby="sandbox-3-title">
+          <div>
+            <span class="case-badge prototype">Prototype</span>
+            <div class="case-number">R&amp;D-03 / Sandbox</div>
+            <h3 class="case-title" id="sandbox-3-title">OKF ContextGate — Deterministic AI Trust Gateway<br><span style="font-size:0.7em; color:var(--color-text-muted); font-style:normal;">Independent Build · Python + FastAPI + DuckDB + Streamlit · 2026</span></h3>
+            <p class="case-context">A governance layer that sits between an AI system and its knowledge base, deciding what an LLM is allowed to know before it generates an answer — built against Google's Open Knowledge Format (OKF), published weeks prior, which standardizes trust metadata but stops short of enforcing it.</p>
+            <div class="problem-solution-grid">
+              <div class="ps-block">
+                <div class="ps-label">Problem</div>
+                <div class="ps-text">Standard retrieval finds text that sounds relevant but has no reliable way to check whether it's current, verified, deprecated, or contradicted by a newer definition — so the same question can get three different confident answers from three AI systems.</div>
+              </div>
+              <div class="ps-block">
+                <div class="ps-label">Solution</div>
+                <div class="ps-text">Built a policy engine that reads OKF trust metadata and issues a deterministic ALLOW / WARN / BLOCK / ESCALATE decision on every fact before it reaches the LLM, with SQL execution attested against an approved query and every decision logged to a tamper-evident, plain-language receipt.</div>
+              </div>
+              <div class="impact-block">
+                <div class="impact-label">Impact</div>
+                <ul class="impact-list" role="list">
+                  <li>Deterministic policy engine tested across 7 controlled failure scenarios (deprecated metrics, stale data, conflicting definitions, tampered SQL, unsupported claims) — same input always produces the same, explainable outcome</li>
+                  <li>100% of requests produce an audit receipt; 0 factual claims returned without evidence in testing</li>
+                  <li>Fully model-independent: governance and generation are decoupled, so swapping LLM providers never changes what counts as trustworthy</li>
+                  <li>Fail-closed by design — escalates or refuses on insufficient or conflicting evidence rather than guessing</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tech-focus">Technical Focus: Deterministic policy engine · OKF trust-metadata enforcement · DuckDB SQL attestation · FastAPI backend · Streamlit UI · Model-independent generation adapter</div>
+            <div class="tech-focus" style="margin-top: var(--space-3);">
+              <a href="https://okf-contextgate-bwcgth7eawnoludmwz46do.streamlit.app/" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">View live demo</a>
+              &nbsp;·&nbsp;
+              <a href="https://github.com/CHANDRADEEP2007/OKF-ContextGate" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">View source</a>
+              &nbsp;·&nbsp;
+              <a href="https://github.com/CHANDRADEEP2007/OKF-ContextGate/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Full README</a>
+            </div>
+          </div>
+          <div class="case-study-viz-wrapper">
+            <div class="arch-viz" aria-label="OKF ContextGate decision pipeline">
+              <div class="arch-viz-title">ContextGate — Enforcement Pipeline</div>
+              <div class="arch-layer">Question Asked</div>
+              <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ retrieve<span class="arch-edge-line"></span></div>
+              <div class="arch-layer">OKF Concepts Retrieved</div>
+              <div class="arch-protocol">Freshness · Verification · Lifecycle State</div>
+              <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ score<span class="arch-edge-line"></span></div>
+              <div class="arch-layer">Policy Engine Scores Each Concept</div>
+              <div class="arch-protocol">ALLOW · WARN · BLOCK · ESCALATE</div>
+              <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ execute<span class="arch-edge-line"></span></div>
+              <div class="arch-layer">Approved SQL Runs in DuckDB</div>
+              <div class="arch-protocol">Executed Query Attested vs. Approved Query</div>
+              <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ generate<span class="arch-edge-line"></span></div>
+              <div class="arch-layer">LLM Writes Final Wording Only</div>
+              <div class="arch-edge" aria-hidden="true"><span class="arch-edge-line"></span>↓ verify<span class="arch-edge-line"></span></div>
+              <div class="arch-layer">Claims Verified + Receipt Written</div>
             </div>
           </div>
         </article>
@@ -1429,7 +1481,7 @@
             </div>
           </div>
           <div class="contact-links fade-in fade-in-delay-1">
-            <a href="https://linkedin.com/in/venkata-sai-chandradeep-telaprolu-b0a568154" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+            <a href="https://linkedin.com/in/sai-telaprolu" target="_blank" rel="noopener noreferrer" class="contact-link-card">
               <div>
                 <div class="contact-link-type">Professional Network</div>
                 <div class="contact-link-label">LinkedIn Profile</div>
@@ -1443,7 +1495,7 @@
               </div>
               <span class="contact-link-arrow" aria-hidden="true">↗</span>
             </a>
-        <a href="./Resume.pdf" class="contact-link-card" download>
+            <a href="./Resume.pdf" class="contact-link-card" download>
               <div>
                 <div class="contact-link-type">Document</div>
                 <div class="contact-link-label">Download Resume (PDF)</div>
@@ -1463,38 +1515,32 @@
   </footer>
   <script>
     (function () {
-      const root     = document.documentElement;
-      const toggle   = document.querySelector('[data-theme-toggle]');
-      const SUNRISE = 6, SUNSET = 19;
-      function themeForTime() {
-        return (new Date().getHours() >= SUNRISE && new Date().getHours() < SUNSET) ? 'light' : 'dark';
-      }
+      const root   = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
       const SUN_ICON  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
       const MOON_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      let currentTheme   = root.getAttribute('data-theme') || themeForTime();
-      let manualOverride = false;
-      function applyTheme(theme, isAuto) {
+
+      let currentTheme = root.getAttribute('data-theme') || 'light';
+
+      function applyTheme(theme) {
         root.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
         if (toggle) {
           toggle.innerHTML = (theme === 'dark') ? SUN_ICON : MOON_ICON;
-          toggle.setAttribute('aria-label', (theme === 'dark' ? 'Switch to light' : 'Switch to dark') + (isAuto ? ' (auto · time-based)' : ' (manual override)'));
+          toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
         }
       }
-      applyTheme(currentTheme, true);
-      let resetTimer;
+
+      applyTheme(currentTheme);
+
       if (toggle) {
         toggle.addEventListener('click', () => {
-          clearTimeout(resetTimer);
-          manualOverride = true;
-          currentTheme   = (currentTheme === 'dark') ? 'light' : 'dark';
-          applyTheme(currentTheme, false);
-          resetTimer = setTimeout(() => { manualOverride = false; currentTheme = themeForTime(); applyTheme(currentTheme, true); }, 3600000);
+          currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+          applyTheme(currentTheme);
         });
       }
-      setInterval(() => {
-        if (!manualOverride) { const auto = themeForTime(); if (auto !== currentTheme) { currentTheme = auto; applyTheme(currentTheme, true); } }
-      }, 60000);
     })();
+
     (function () {
       const btn   = document.getElementById('hamburger-btn');
       const nav   = document.getElementById('mobile-nav');
@@ -1523,6 +1569,7 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) closeNav(); });
       document.addEventListener('click', e => { if (open && nav && !nav.contains(e.target) && !btn.contains(e.target)) closeNav(); });
     })();
+
     (function () {
       const sections = document.querySelectorAll('section[id]');
       const links    = document.querySelectorAll('.nav-links a');
