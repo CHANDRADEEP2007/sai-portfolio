@@ -2,7 +2,7 @@ name: Add portfolio skill map
 
 on:
   push:
-    branches: [feature/product-skill-map]
+    branches: [main]
     paths:
       - assets/technical-product-skill-map.svg
       - .github/workflows/add-skill-map.yml
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/product-skill-map
+          ref: main
       - name: Insert skill map section
         shell: python
         run: |
