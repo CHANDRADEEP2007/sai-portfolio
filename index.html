@@ -152,6 +152,7 @@ h2 { font-size: clamp(2.45rem, 4.8vw, 4.2rem); letter-spacing: -.045em; margin-b
 .workflow dl div { display: grid; grid-template-columns: 3.6rem 1fr; gap: 12px; border-top: 1px solid #ffffff44; padding-top: 13px; }
 .workflow dt { color: #edb867; font-weight: 700; }
 .workflow dd { margin: 0; color: #f6f3eb; }
+.workflow-footprint { color: #edb867; font-size: .875rem; margin-top: 20px; }
 #cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 article, details, dialog { border-radius: 4px; background: #fffcf6; }
 #cards article { border: 0; border-radius: 0; padding: clamp(17px, 2.7vw, 35px); }
@@ -191,9 +192,9 @@ article, details, dialog { border-radius: 4px; background: #fffcf6; }
 <main class="wrap" id="home" tabindex="-1">
   <div class="hero">
     <div class="hero-copy">
-      <div class="eyebrow">Technical Product Manager · JPMorgan Chase</div>
+      <div class="eyebrow">Sai Chandradeep Telaprolu</div>
       <h1>Making it easier to <em>set up payments.</em></h1>
-      <p>I lead payments onboarding and build tools that help teams use AI and data. At JPMorgan Chase, I led the move from a legacy onboarding system to a platform we built in-house.</p>
+      <p>I’m a Technical Product Manager at JPMorgan Chase. I led the move to an in-house payments onboarding platform, deciding which products to migrate first based on client demand, transaction volume, and integration effort.</p>
       <div class="row">
         <button class="btn dark" type="button" onclick="story(0)">Read the payments case study <span aria-hidden="true">↗</span></button>
         <button class="btn" type="button" onclick="ask()">Ask the portfolio assistant</button>
@@ -205,8 +206,9 @@ article, details, dialog { border-radius: 4px; background: #fffcf6; }
       <div class="workflow-metric"><span>10</span><span class="workflow-arrow" aria-hidden="true">→</span><span>250+</span></div>
       <dl>
         <div><dt>Before</dt><dd>Requests passed through several teams. Setup took about four days.</dd></div>
-        <div><dt>After</dt><dd>One platform connects client apps, sales tools, and payments systems. Setup takes under an hour.</dd></div>
+        <div><dt>After</dt><dd>Setup takes under an hour on the in-house platform.</dd></div>
       </dl>
+      <p class="workflow-footprint">3 client apps and 2 sales systems connect to 18+ internal payments systems.</p>
     </figure>
   </div>
 <section id="work"><h2>Case studies</h2><div id="cards" class="grid"></div></section>
