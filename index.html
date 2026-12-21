@@ -46,14 +46,14 @@
       <a href="#case-0"><small>Onboarding</small><strong>250+</strong>daily requests, up from 10</a>
       <a href="#case-2"><small>Product setup</small><strong>80%</strong>fewer tickets for settings changes</a>
       <a href="#case-3"><small>Data quality</small><strong>88%</strong>fewer incident tickets</a>
-      <a href="#case-1"><small>Sales AI</small><strong>85%</strong>less time spent on research</a>
+      <a href="#case-1"><small>Sales AI</small><strong>85%</strong>less sales research effort</a>
     </div>
   </section>
   <section id="pillars">
     <h2>How I work</h2>
     <div class="grid">
       <article><h3>What can teams change themselves?</h3><p>We built the common setup steps once. Product teams can now change their own settings without waiting for an engineer.</p></article>
-      <article><h3>Which systems need to talk to each other?</h3><p>For payments onboarding, my team connected three client apps and two sales systems to more than 18 internal systems.</p></article>
+      <article><h3>Which systems need to talk to each other?</h3><p>For payments onboarding, my team connected three client apps and two sales systems to at least 18 internal systems.</p></article>
       <article><h3>Can we trust the numbers?</h3><p>I wrote a Python prototype to compare warehouse records with the source data. If the numbers don’t match, the dashboard waits to refresh.</p></article>
       <article><h3>Did the suggestions help?</h3><p>We tracked which suggestions clients clicked. We also timed how long it took them to finish setting up payments.</p></article>
     </div>
@@ -70,7 +70,8 @@
 <details>
   <summary>Product recommendations · Live<span>Sales reps see suggestions right in Salesforce.</span></summary>
   <p>For prospects, we use their business profile. For existing clients, we can also look at account activity, like how long cash sits unused.</p>
-  <p>More than 280 people across three business lines use the recommendations daily in Salesforce and an internal sales tool. They spend 85% less time on research.</p>
+  <p>At least 280 people across three business lines use the recommendations daily in Salesforce and an internal sales tool. The recommendations cut sales research effort by 85%.</p>
+  <p>I also automated recurring sales reports and let reps request client data on demand. Analysts saved 150+ hours a week on recurring work and 80+ hours a month on one-off reports.</p>
 </details>
 <details>
   <summary>Payments assistant · Internal<span>About 180 product managers use it to ask questions about payments.</span></summary>
@@ -108,23 +109,23 @@ const stories = [
   ['Payments', 'Faster payment setup for businesses',
    'We moved onboarding in stages. I used client demand, payment volume and the work each integration needed to decide which products went first.',
    'A single setup request passed through several teams. Business clients waited about four days.',
-   'I led the move to our own onboarding platform. My team connected three client apps and two sales systems to more than 18 internal payments systems.',
-   'In 18 months, we went from 12 products to 140. Setup took under an hour for the products we moved. Across teams, that saved more than 96 hours of manual work per request. A few products still use the old system.'],
+   'I led the move to our own onboarding platform. I prioritized products based on client demand, payment volume and the work each integration required. My team connected three client apps and two sales systems to at least 18 internal payments systems.',
+   'In 18 months, we went from 12 products to 140. Setup took under an hour for the products we moved. Removing manual steps saved at least 96 hours of staff time per request across all teams combined. A few products still use the old system.'],
   ['Machine learning', 'Product suggestions in Salesforce',
    'I worked with machine learning engineers to put recommendations where sales reps already researched clients.',
    'A sales rep might have years of transactions for one client and only a business profile for a new prospect.',
    'I chose which account details the model should use, including how long cash sat unused. We brought the suggestions into Salesforce and an internal sales tool.',
-   'More than 280 people across three business lines use it daily. Research time fell 85%. Automating reports also saved analysts over 150 hours a week on recurring work and over 80 hours a month on one-off requests.'],
+   'The recommendations cut sales research effort by 85%. Across three business lines, 280+ people use them every day.'],
   ['Developer platforms', 'Product settings without an engineering ticket',
    'We cut the time to plan and build a product from four months to less than a month and a half.',
    'Each new product took about four months to plan and build. Teams needed an engineer to change product settings.',
-   'I led development of the Product Definition Platform. Teams reuse setup steps and connections across products. They can review settings that AI drafts from their written requirements.',
-   'Planning and building a product took less than a month and a half. Engineering teams received 80% fewer tickets for settings changes.'],
+   'I led development of the Product Definition Platform so teams could reuse setup steps and API connections across products. I also built a tool that drafts settings from written requirements for teams to review.',
+   'Reusing those steps cut engineering effort by about half. Teams could plan and build a product in under a month and a half. Engineering teams received 80% fewer tickets for settings changes.'],
   ['Data infrastructure', 'Catching data errors before reports update',
-   'During an 18-month move to Amazon Redshift, I prototyped a way to catch mismatches before we updated 180+ dashboards.',
+   'I led an 18-month move to Amazon Redshift. We added checks to catch errors before they reached a reporting system with 180+ dashboards.',
    'Two sales systems fed about 1,500 tables and views. Analysts spent hours tracking down differences between them.',
-   'I led the migration, wrote SQL models and built a Python prototype to compare Redshift records with the originals. Engineers automated the checks and paused dashboard updates when the numbers differed.',
-   'Incident tickets fell 88%, and analysts saved over 150 hours a week. One query that used to take eight minutes ran in 40 seconds.'],
+   'I wrote SQL models and built a Python prototype to compare records in Amazon Redshift with the originals. Engineers automated the checks so a mismatch would pause dashboard updates and alert the team.',
+   'Data incident tickets fell 88%, and analysts saved at least 150 hours a week. One query that used to take eight minutes ran in 40 seconds.'],
   ['Applied AI', 'Testing the payments assistant',
    'About 180 product managers use the assistant. I checked how often it answered their payments questions correctly.',
    'The assistant drew on about 10 million transactions. In early tests, it answered 78% of our questions correctly.',
@@ -133,12 +134,12 @@ const stories = [
   ['Consumer growth', 'Checking availability before checkout',
    'At Yum! Brands, I looked at where customers abandoned orders and recommended checking availability earlier.',
    'Some customers only found out at checkout that part of their meal was unavailable.',
-   'I reviewed where people stopped ordering, along with repeat purchases and new sign-ins across regional versions of the app. Product and business teams rolled out the earlier availability check in the US, Asia and the UAE.',
+   'I traced where customers dropped out of the ordering process and recommended checking availability before checkout. Product and business teams rolled out the change in the US, Asia and the UAE.',
    'The change helped app orders grow 78% that quarter.']
 ]
 const projectOutcomes = [
   ['10 → 250+', 'daily setup requests'],
-  ['85%', 'less time on sales research'],
+  ['85%', 'less sales research effort'],
   ['~50%', 'less engineering effort'],
   ['7,500+', 'people using the reporting platform'],
   ['78% → 93%', 'answer accuracy in testing'],
@@ -213,9 +214,9 @@ $('nav').onclick=()=>$('nav').classList.remove('open')
 $('#projects').innerHTML=[['Feedback-to-Backlog','I built this to group similar feedback and flag repeat requests. Product managers decide what to send to Jira.','feedback-to-backlog-ai-copilot'],['OKF ContextGate','I built a check that limits what an AI model can see for each request.','OKF-ContextGate'],['Portfolio assistant','Pick a question or paste a job description to find examples from my work.',''],['ApexApply','I use ApexApply to test whether AI assistants can stay on task as web pages change.',null]].map(([t,d,url])=>`<article><h3>${t}</h3><p>${d}</p>${url?'<a href="https://github.com/CHANDRADEEP2007/'+url+'">View code ↗</a>':url===''?'<button onclick="ask()">See the questions →</button>':'<small>Experiment</small>'}</article>`).join('')
 function lines(id,list){$(id).innerHTML=list.map(([a,b])=>`<div class="line"><strong>${a}</strong><p>${b}</p></div>`).join('')}
 lines('#roles',[['JPMorgan Chase · Payments','Technical Product Manager · Apr 2024 – Present'],['JPMorgan Chase · Commercial Banking','Analytics Solutions · Aug 2022 – Mar 2024'],['Yum! Brands','Analyst, Digital Experience & People Analytics (contract) · Oct 2021 – Jun 2022'],['Reguss Consulting · Reliance JioFiber','Data & Analytics Engineer · Jun 2020 – Oct 2021'],['Dell Technologies','Business Development Intern · Jan 2019 – Jan 2020']])
-lines('#lead',[['Choosing the next product','I weigh how many clients want a product and how much payment volume it handles against the work it takes to connect it.'],['Coordinating releases','Twice a month, I coordinate releases across three teams with 18 engineers and four consultants.'],['Reviewing delivery risks','I meet with directors monthly and managing directors quarterly to review what could delay a release. After we set shared goals, on-time releases rose from 56% to 72% over three quarters.'],['Following up after launch','We tested changes based on customer feedback. That helped cut the cost of serving customers by 18% across four regions.']])
+lines('#lead',[['Choosing the next product','I weigh how many clients want a product and how much payment volume it handles against the work it takes to connect it.'],['Coordinating releases','Twice a month, I coordinate releases across three teams with 18 engineers and four consultants.'],['Reviewing delivery risks','I meet with directors monthly and managing directors quarterly to review what could delay a release. I introduced shared goals and tracked release dates. The share of releases that shipped on time rose from 56% to 72% over three quarters.'],['Following up after launch','We tested changes based on customer feedback. That helped cut the cost of serving customers by 18% across four regions.']])
 function ask(){show('<h2>Questions about my work</h2><p>Choose a question or paste a job description to find relevant projects.</p>'+['How did you cut payment setup to under an hour?','How do sales teams use AI recommendations?','What code did you write?','What have you built on your own?','Compare a job description'].map((t,i)=>`<button class="choice" onclick="answer(${i})">${t}</button>`).join('')+'<div id="output" aria-live="polite"></div>')}
-function answer(i){$('#output').innerHTML=i<4?'<p>'+['Requests used to pass through several teams. I led the move to an onboarding platform that connected our client apps and sales tools to internal payments systems. Daily requests grew from 10 to 250+ as we went from 12 products to 140.','Sales reps see product recommendations in Salesforce and an internal CRM. I chose which details the model uses, including how long money sits unused in an account. Reps spent 85% less time on research.','I wrote SQL models for the Redshift migration and built a Python prototype to check records against their source. One query that took eight minutes ran in 40 seconds after the changes.','I built this portfolio and the Feedback-to-Backlog Copilot. I tested the copilot on 40 labeled tickets before adapting it for an internal pilot.'][i]+'</p>':'<label for="jd">Paste a job description. Your browser checks for keywords and shows related examples from my work.</label><textarea id="jd"></textarea><button class="btn dark" onclick="matchRole()">Find related experience</button><div id="results"></div>';modal.scrollTop=modal.scrollHeight}
+function answer(i){$('#output').innerHTML=i<4?'<p>'+['Requests used to pass through several teams. I led the move to a platform that connected our client apps and sales tools to internal payments systems. Removing manual steps cut setup from about four days to under an hour. Daily requests grew from 10 to 250+ as we went from 12 products to 140.','Sales reps see product recommendations in Salesforce and an internal CRM. I chose which details the model uses, including how long money sits unused in an account. The tool cut sales research effort by 85%.','I wrote SQL models for the Redshift migration and built a Python prototype to compare records with their source. Engineers put the checks into production. One query that took eight minutes ran in 40 seconds after the changes.','I built this portfolio and the Feedback-to-Backlog Copilot. I tested the copilot on 40 labeled tickets before adapting it for an internal pilot.'][i]+'</p>':'<label for="jd">Paste a job description. Your browser checks for keywords and shows related examples from my work.</label><textarea id="jd"></textarea><button class="btn dark" onclick="matchRole()">Find related experience</button><div id="results"></div>';modal.scrollTop=modal.scrollHeight}
 function matchRole() {
   const jd = $('#jd').value.trim()
   const rows = [[/payments?|onboard|banking/i,'Payments',stories[0][2]],[/machine learning|\b(ai|ml|llm)\b|recommendation/i,'Applied AI',stories[1][2]],[/api|platform|workflow/i,'Platforms',stories[2][2]],[/cloud|redshift|aws|sql|data engineering/i,'Data',stories[3][2]],[/growth|checkout|consumer/i,'Consumer',stories[5][2]],[/leadership|cross.functional|stakeholder/i,'Leadership','I coordinate releases across three teams with 18 engineers and four consultants.']].filter(([re])=>re.test(jd))
